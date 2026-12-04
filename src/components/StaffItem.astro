@@ -1,0 +1,60 @@
+---
+import type { StaffModel } from '../data/staff';
+import { withBase } from '../utils/url';
+
+interface Props {
+	member: StaffModel,
+}
+
+const { member } = Astro.props;
+const proUrl = `https://www.divessi.com/pro/${member.proId}`;
+---
+
+<div class="columns staff">
+	<div>
+		<p class="u-center"><span class="name">{member.fullName.toUpperCase()}</span><br />{member.title}</p>
+
+		<div class="wsite-image u-center">
+			<a href={proUrl} target="_blank">
+				<img class="u-max-w-100" src={withBase(member.profileImage)} alt={member.fullName} />
+			</a>
+		</div>
+
+		<p class="u-center note"><span class="u-color-3f3f3f">Verifica: </span><a href={proUrl} target="_blank">divessi.com/pro/{member.proId}</a></p>
+	</div>
+	<div>
+		<p>
+			<span class="heading">Brevetti subacquei principali</span>
+			<br />
+			<span class="note">
+				{member.certifications.map((cert, i) => (
+					<>
+						{i > 0 && <br />}
+						{cert.year ? `${cert.year} - ${cert.name}` : cert.name}
+					</>
+				))}
+			</span>
+		</p>
+	</div>
+	<div>
+		{member.badges.map((badge, i) => (
+			<div class:list={['wsite-image', 'u-center', { 'u-pb-10': i < member.badges.length - 1 }]}>
+				<img class="u-max-w-100" src={withBase(badge.url)} alt={badge.alt} />
+			</div>
+		))}
+	</div>
+</div>
+
+<hr />
+
+<style>
+	.name,
+	.heading {
+		font-weight: bold;
+	}
+
+	/* Secondary text: certifications and verification link. */
+	.note {
+		font-size: 13px;
+	}
+</style>
