@@ -6,17 +6,18 @@ interface Props {
     imageHref: string,
     imageAlt: string,
     imageDesc: string,
+    imageTarget?: string,
 }
 
-
-
-const { title, imageUrl, imageHref, imageAlt, imageDesc } = Astro.props;
+const { title, imageUrl, imageHref, imageAlt, imageDesc, imageTarget } = Astro.props;
+// Only root-relative paths get the base prefix; external URLs are used as-is.
+const href = imageHref.startsWith('/') ? withBase(imageHref) : imageHref;
 ---
 
 <div>
     <h2>{title}</h2>
     <div class="wsite-image u-center u-pb-10">
-        <a href={withBase(imageHref)}>
+        <a href={href} target={imageTarget}>
             <img class="u-max-w-100" src={withBase(imageUrl)} alt={imageAlt} />
         </a>
         <div class="u-fs-90">{imageDesc}</div>
