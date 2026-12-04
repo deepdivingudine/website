@@ -8,6 +8,18 @@ interface Props {
 
 const { member } = Astro.props;
 const proUrl = `https://www.divessi.com/pro/${member.proId}`;
+
+const certifications = [
+	{
+		title: 'Brevetti subacquei principali',
+		certs: member.certifications.filter(x => !x.react),
+	},
+	{
+		title: 'Primo soccorso subacqueo',
+		certs: member.certifications.filter(x => !!x.react),
+	}
+]
+
 ---
 
 <div class="columns staff">
@@ -27,13 +39,15 @@ const proUrl = `https://www.divessi.com/pro/${member.proId}`;
 		</div>
 	</div>
 	<div class="certifications">
-		<span class="heading">Brevetti subacquei principali</span>
+		{certifications.filter(x => x.certs.length > 0).map(s => (
+			<span class="heading">{s.title}</span>
 
-		<ul class="note">
-			{member.certifications.map((cert) => (
-				<li>{cert.year ? `${cert.year} - ${cert.name}` : cert.name}</li>
-			))}
-		</ul>
+			<ul class="note">
+				{s.certs.map((cert) => (
+					<li>{cert.year ? `${cert.year} - ${cert.name}` : cert.name}</li>
+				))}
+			</ul>
+		))}
 	</div>
 	<div class="badges">
 		{member.badges.map((badge) => (

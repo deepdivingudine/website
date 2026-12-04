@@ -4,7 +4,7 @@
 export interface CertificationModel {
     year?: number;
     name: string;
-
+    react?: boolean;
 }
 
 export interface StaffModel {
@@ -20,7 +20,7 @@ const instructors: StaffModel[] = [
     {
         fullName: 'Letizia Mitri',
         title: 'Istruttore',
-        profileImage: '/uploads/published/foto.png',
+        profileImage: '/staff/mitri.png',
         proId: '75297',
         certifications: [
             { year: 2014, name: 'Divemaster PADI' },
@@ -40,7 +40,7 @@ const instructors: StaffModel[] = [
     {
         fullName: 'Michela Paulitti',
         title: 'Istruttore',
-        profileImage: '/uploads/michi_orig.webp',
+        profileImage: '/staff/paulitti.webp',
         proId: '81933',
         certifications: [
             { year: 2017, name: 'Dive Guide SSI' },
@@ -52,7 +52,7 @@ const instructors: StaffModel[] = [
             { year: 2018, name: 'Open Water Instructor SSI' },
             { year: 2020, name: 'Advanced Open Water Instructor' },
             { year: 2024, name: 'Dive Master Instructor' },
-            { name: 'React Right Instructor SSI (FA, CPR, AED, O2)' },
+            { name: 'React Right Instructor SSI (FA, CPR, AED, O2)', react: true },
         ],
         badges: [
             { url: '/uploads/silver-instructor_orig.webp', alt: 'Silver Instructor' },
@@ -62,7 +62,7 @@ const instructors: StaffModel[] = [
     {
         fullName: "Giandavide D'Andreis",
         title: 'Istruttore',
-        profileImage: '/uploads/gianda_orig.webp',
+        profileImage: '/staff/dandreis.webp',
         proId: '71842',
         certifications: [
             { year: 2008, name: 'Istruttore di 1° grado FIPSAS/CMAS' },
@@ -85,7 +85,7 @@ const instructors: StaffModel[] = [
     {
         fullName: 'Marco De Zanchi',
         title: 'Istruttore',
-        profileImage: '/uploads/marco_orig.webp',
+        profileImage: '/staff/de-zanchi.webp',
         proId: '115890',
         certifications: [
             { year: 2024, name: 'Dive Master SSI' },
@@ -101,21 +101,47 @@ const instructors: StaffModel[] = [
 ];
 
 const divemasters: StaffModel[] = [
+    // {
+    //     fullName: 'Simone Chiappai',
+    //     title: 'Dive Master',
+    //     profileImage: '/staff/chiappai.webp',
+    //     proId: '104607',
+    //     certifications: [
+    //         { year: 2013, name: 'Sommozzatore di 3° grado FIPSAS/CMAS' },
+    //         { year: 2022, name: 'Dive Master SSI' },
+    //         { year: 2022, name: 'Snorkeling Instructor SSI' },
+    //         { year: 2022, name: 'Training Specialist Marine Ecology SSI' },
+    //     ],
+    //     badges: [
+    //         { url: '/uploads/bronze-diver_orig.webp', alt: 'Bronze Diver' },
+    //     ],
+    // },
     {
-        fullName: 'Simone Chiappai',
+        fullName: 'Enrico Giacomazzi',
         title: 'Dive Master',
-        profileImage: '/uploads/simo_orig.webp',
-        proId: '104607',
+        profileImage: '/staff/giacomazzi.webp',
+        proId: '131672',
         certifications: [
-            { year: 2013, name: 'Sommozzatore di 3° grado FIPSAS/CMAS' },
-            { year: 2022, name: 'Dive Master SSI' },
-            { year: 2022, name: 'Snorkeling Instructor SSI' },
-            { year: 2022, name: 'Training Specialist Marine Ecology SSI' },
+            { year: 2026, name: 'Dive Master SSI' },
+            { year: 2026, name: 'Snorkeling Instructor SSI' },
+            // { year: 2022, name: 'Training Specialist Marine Ecology SSI' },
         ],
         badges: [
-            { url: '/uploads/bronze-diver_orig.webp', alt: 'Bronze Diver' },
+            { url: '/uploads/century-diver_orig.webp', alt: 'Century Diver' },
         ],
     },
+    {
+        fullName: 'Michele Agliata',
+        title: 'Dive Master',
+        profileImage: '/staff/agliata.webp',
+        proId: '131680',
+        certifications: [
+            { year: 2026, name: 'Dive Master SSI' },
+            { year: 2026, name: 'Snorkeling Instructor SSI' },
+            // { year: 2022, name: 'Training Specialist Marine Ecology SSI' },
+        ],
+        badges: [],
+    }
 ];
 
 
