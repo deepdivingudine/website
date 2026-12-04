@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Column from '../components/Column.astro';
 import { withBase } from '../utils/url';
 ---
 
@@ -25,40 +26,17 @@ import { withBase } from '../utils/url';
 	<hr />
 
 	<div class="columns">
-		<div>
-			<h2>REQUISITI</h2>
-			<div class="wsite-image u-center u-pb-10">
-				<a href={withBase('/uploads/standard_ssi_acquaticità.pdf')} target='_blank'>
-					<img class="u-max-w-100" src={withBase('/uploads/requisiti-website_orig.webp')} alt="Requisiti" />
-				</a>
-				<div class="u-fs-90">Acquaticità</div>
-			</div>
+		<Column imageAlt="Requisiti" imageDesc="Acquaticità" imageHref="/uploads/standard_ssi_acquaticità.pdf" imageTarget="_blank" imageUrl="/uploads/requisiti-website_orig.webp" title="REQUISITI">
+			Poich&eacute; vogliamo offrire agli aspiranti subacquei una <strong>formazione di elevato livello</strong>, puntando molto sull&rsquo;apprendimento delle abilit&agrave; di base direttamente in mare, serve avere gi&agrave; una buona <strong>acquaticit&agrave;</strong>.<br />Gli <strong><a href={withBase('/uploads/standard_ssi_acquaticità.pdf')} target="_blank">standard SSI</a></strong> prevedono come requisiti per i principianti la capacit&agrave; di nuotare per 200 metri senza alcun ausilio (oppure 300 metri con maschera, pinne e snorkel) e di saper galleggiare per 10 minuti.<br />L'ideale &egrave; anche saper gi&agrave; nuotare sott&rsquo;acqua in apnea.<br />Queste abilit&agrave; di base vi permettono di concentrarvi su ci&ograve; che un subacqueo deve saper far bene fin dall&rsquo;inizio della propria carriera: stare agevolmente in assetto neutro a qualsiasi profondit&agrave;, controllare la delicata fase della risalita e<strong> usare le pinne senza danneggiare l&rsquo;ambiente</strong>.<br />Prima della pratica serve il <strong>certificato medico di idoneit&agrave; sportiva non agonistica</strong>.<br />Potete consultate l'apposito <a href={withBase('/uploads/tr-medical-diver_italian.pdf')} target="_blank">questionario</a> per controllare particolari condizioni che potrebbero richiedere una visita pi&ugrave; approfondita o specialistica.
+		</Column>
 
-			<p>Poich&eacute; vogliamo offrire agli aspiranti subacquei una <strong>formazione di elevato livello</strong>, puntando molto sull&rsquo;apprendimento delle abilit&agrave; di base direttamente in mare, serve avere gi&agrave; una buona <strong>acquaticit&agrave;</strong>.<br />Gli <strong><a href={withBase('/uploads/standard_ssi_acquaticità.pdf')} target="_blank">standard SSI</a></strong> prevedono come requisiti per i principianti la capacit&agrave; di nuotare per 200 metri senza alcun ausilio (oppure 300 metri con maschera, pinne e snorkel) e di saper galleggiare per 10 minuti.<br />L'ideale &egrave; anche saper gi&agrave; nuotare sott&rsquo;acqua in apnea.<br />Queste abilit&agrave; di base vi permettono di concentrarvi su ci&ograve; che un subacqueo deve saper far bene fin dall&rsquo;inizio della propria carriera: stare agevolmente in assetto neutro a qualsiasi profondit&agrave;, controllare la delicata fase della risalita e<strong> usare le pinne senza danneggiare l&rsquo;ambiente</strong>.<br />Prima della pratica serve il <strong>certificato medico di idoneit&agrave; sportiva non agonistica</strong>.<br />Potete consultate l'apposito <a href={withBase('/uploads/tr-medical-diver_italian.pdf')} target="_blank">questionario</a> per controllare particolari condizioni che potrebbero richiedere una visita pi&ugrave; approfondita o specialistica.</p>
-		</div>
-		<div>
-			<h2>TEORIA</h2>
-			<div class="wsite-image u-center u-pb-10">
-				<a href='https://training.divessi.com/index.php?id=4279&L=6&logintype=login&extauth[action]=previewaccess' target='_blank'>
-					<img class="u-max-w-100" src={withBase('/uploads/teoria-website_orig.webp')} alt="Teoria" />
-				</a>
-				<div class="u-fs-90">Anteprima free!</div>
-			</div>
+		<Column imageAlt="Teoria" imageDesc="Anteprima free!" imageHref="https://training.divessi.com/index.php?id=4279&L=6&logintype=login&extauth[action]=previewaccess" imageTarget="_blank" imageUrl="/uploads/teoria-website_orig.webp" title="TEORIA">
+			Iniziate subito ad apprendere le prime basi teoriche dell'immersione subacquea.<br />Grazie a SSI e al suo sistema di addestramento digitale, DEEP DIVING UDINE vi offre la possibilit&agrave; di <strong>avere immediatamente accesso all'<a href="https://training.divessi.com/index.php?id=4279&amp;L=6&amp;logintype=login&amp;extauth[action]=previewaccess" target="_blank">anteprima</a> del corso base Open Water Diver</strong> e, registrandovi e scaricando l'app, anche a tante altre funzioni utili e interessanti, <strong>gratis!</strong><br />Se poi decidete di iscrivervi, avrete l'accesso completo alla teoria, per poter studiare comodamente sia da pc che da smartphone o tablet.<br />Ovviamente sono previste anche 6 lezioni in aula, di solito una volta alla settimana nelle ore serali.<br />DEEP DIVING UDINE cerca in ogni caso di essere flessibile nell'organizzazione di eventuali giornate di recupero, ove necessario.<br />Normalmente, per garantire la massima qualit&agrave; del corso, il numero degli allievi &egrave; limitato a quattro per ogni istruttore.<br />Al termine della parte di teoria &egrave; previsto un esame scritto a risposte multiple.
+		</Column>
 
-			<p>Iniziate subito ad apprendere le prime basi teoriche dell'immersione subacquea.<br />Grazie a SSI e al suo sistema di addestramento digitale, DEEP DIVING UDINE vi offre la possibilit&agrave; di <strong>avere immediatamente accesso all'<a href="https://training.divessi.com/index.php?id=4279&amp;L=6&amp;logintype=login&amp;extauth[action]=previewaccess" target="_blank">anteprima</a> del corso base Open Water Diver</strong> e, registrandovi e scaricando l'app, anche a tante altre funzioni utili e interessanti, <strong>gratis!</strong><br />Se poi decidete di iscrivervi, avrete l'accesso completo alla teoria, per poter studiare comodamente sia da pc che da smartphone o tablet.<br />Ovviamente sono previste anche 6 lezioni in aula, di solito una volta alla settimana nelle ore serali.<br />DEEP DIVING UDINE cerca in ogni caso di essere flessibile nell'organizzazione di eventuali giornate di recupero, ove necessario.<br />Normalmente, per garantire la massima qualit&agrave; del corso, il numero degli allievi &egrave; limitato a quattro per ogni istruttore.<br />Al termine della parte di teoria &egrave; previsto un esame scritto a risposte multiple.</p>
-		</div>
-		<div>
-			<h2>PRATICA</h2>
-
-			<div class="wsite-image u-center u-pb-10">
-				<a href='https://www.divessi.com/it/mydiveguide' target='_blank'>
-					<img class="u-max-w-100" src={withBase('/uploads/pratica-website_orig.webp')} alt="Pratica" />
-				</a>
-				<div class="u-fs-90">Mare, mare, mare...</div>
-			</div>
-
-			<p>La parte pratica, la pi&ugrave; importante del corso, si svolge inizialmente con gli esercizi di base in piscina o in acque basse e termina con almeno 4 vere e proprie immersioni di addestramento in mare, sino a 18 metri.<br />Il numero ridotto di allievi per corso e il possesso dei requisiti di acquaticit&agrave; ci permettono di non allungare troppo i tempi e di lavorare al meglio.<br />Le prime sessioni di addestramento si svolgono in piscina o, in estate, al mare in acque basse, per poi concludere il corso con le immersioni vere e proprie tra il golfo di Trieste e la Croazia.<br />Sono quindi da mettere in conto cinque o sei giornate intere di addestramento in acqua.<br />Alla conclusione del corso vi verr&agrave; rilasciato il <strong>brevetto Open Water Diver SSI</strong>, che abilita a immergersi in coppia entro la profondit&agrave; massima di <strong>18 metri</strong>.<br />Sarete quindi pronti per nuove avventure subacquee, per crescere insieme a noi attraverso l'esperienza, frequentando i corsi di specialit&agrave; che meglio si addicono alle vostre esigenze e facendo tante immersioni in Italia e all'estero.</p>
-		</div>
+		<Column imageAlt="Pratica" imageDesc="Mare, mare, mare..." imageHref="https://www.divessi.com/it/mydiveguide" imageTarget="_blank" imageUrl="/uploads/pratica-website_orig.webp" title="PRATICA">
+			La parte pratica, la pi&ugrave; importante del corso, si svolge inizialmente con gli esercizi di base in piscina o in acque basse e termina con almeno 4 vere e proprie immersioni di addestramento in mare, sino a 18 metri.<br />Il numero ridotto di allievi per corso e il possesso dei requisiti di acquaticit&agrave; ci permettono di non allungare troppo i tempi e di lavorare al meglio.<br />Le prime sessioni di addestramento si svolgono in piscina o, in estate, al mare in acque basse, per poi concludere il corso con le immersioni vere e proprie tra il golfo di Trieste e la Croazia.<br />Sono quindi da mettere in conto cinque o sei giornate intere di addestramento in acqua.<br />Alla conclusione del corso vi verr&agrave; rilasciato il <strong>brevetto Open Water Diver SSI</strong>, che abilita a immergersi in coppia entro la profondit&agrave; massima di <strong>18 metri</strong>.<br />Sarete quindi pronti per nuove avventure subacquee, per crescere insieme a noi attraverso l'esperienza, frequentando i corsi di specialit&agrave; che meglio si addicono alle vostre esigenze e facendo tante immersioni in Italia e all'estero.
+		</Column>
 	</div>
 
 	<p><strong>Leggete anche le avvertenze importanti qui sotto</strong> e poi contattateci per qualunque altra informazione oppure seguiteci sui social media per essere aggiornati sulle date di inizio dei corsi.<br /><strong>Ricordatevi comunque di registrarvi sul sito SSI e di scaricare gratuitamente l'app per dispositivi mobili.</strong></p>

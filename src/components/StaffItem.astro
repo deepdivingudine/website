@@ -1,0 +1,152 @@
+---
+import type { StaffModel } from '../data/staff';
+import { withBase } from '../utils/url';
+
+interface Props {
+	member: StaffModel,
+}
+
+const { member } = Astro.props;
+const proUrl = `https://www.divessi.com/pro/${member.proId}`;
+
+const certifications = [
+	{
+		title: 'Brevetti subacquei principali',
+		certs: member.certifications.filter(x => !x.react),
+	},
+	{
+		title: 'Primo soccorso subacqueo',
+		certs: member.certifications.filter(x => !!x.react),
+	}
+]
+
+---
+
+<div class="columns staff">
+	<div class="profile">
+		<div class="identity">
+			<span class="name">{member.fullName}</span>
+			<span>{member.title}</span>
+		</div>
+
+		<a class="photo" href={proUrl} target="_blank">
+			<img src={withBase(member.profileImage)} alt={member.fullName} />
+		</a>
+
+		<div class="note">
+			<span class="label">Verifica:</span>
+			<a href={proUrl} target="_blank">divessi.com/pro/{member.proId}</a>
+		</div>
+	</div>
+	<div class="certifications">
+		{certifications.filter(x => x.certs.length > 0).map(s => (
+			<span class="heading">{s.title}</span>
+
+			<ul class="note">
+				{s.certs.map((cert) => (
+					<li>{cert.year ? `${cert.year} - ${cert.name}` : cert.name}</li>
+				))}
+			</ul>
+		))}
+	</div>
+	<div class="badges">
+		{member.badges.map((badge) => (
+			<img src={withBase(badge.url)} alt={badge.alt} />
+		))}
+	</div>
+</div>
+
+<hr />
+
+<style>
+	/* First column: name + role, photo, verification link, stacked and
+	 * centred. Line-height matches main.css's "p" rule, which these
+	 * elements no longer go through. */
+	.profile {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		color: #2a2a2a;
+		line-height: 2;
+	}
+
+	.identity {
+		display: flex;
+		flex-direction: column;
+		/* The 2.5em bottom margin main.css gave the old <p>. */
+		margin-bottom: 2.5em;
+	}
+
+	.name {
+		text-transform: uppercase;
+	}
+
+	.photo {
+		display: block;
+		max-width: 100%;
+	}
+
+	.photo img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	/* Second column: heading + certification list, stacked, left-aligned. */
+	.certifications {
+		display: flex;
+		flex-direction: column;
+		color: #2a2a2a;
+		line-height: 2;
+	}
+
+	.certifications ul {
+		display: flex;
+		flex-direction: column;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* Third column: badges stacked and centred, 10px apart (the old
+	 * u-pb-10 on every badge but the last). */
+	.badges {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.badges img {
+		display: block;
+		max-width: 100%;
+		height: auto;
+	}
+
+	.label {
+		color: #3f3f3f;
+	}
+
+	/* Same link colours as "#wsite-content p a" in style.css. */
+	.profile .note a {
+		color: #24678d;
+	}
+
+	.profile .note a:hover {
+		color: #2a7fff;
+	}
+
+	.name,
+	.heading {
+		font-weight: bold;
+	}
+
+	/* Secondary text: certifications and verification link. */
+	.note {
+		font-size: 13px;
+		/* 32px lines, as when this text sat inline in a 16px p with
+		 * line-height 2; a plain "2" would give 26px at 13px. */
+		line-height: 2rem;
+	}
+</style>

@@ -58,12 +58,6 @@ blockquote {
 	color: #2a7fff;
 }
 
-/* Secondary text in paragraphs (staff certifications and verification links),
- * at the 13px that <font size="2"> used to give. */
-small {
-	font-size: 13px;
-}
-
 /*
  * Side-by-side columns in #main (formerly Weebly's wsite-multicol tables).
  * Three equal columns; .staff gives the photo / certifications / badges
