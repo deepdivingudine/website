@@ -31,7 +31,7 @@ const { current } = Astro.props;
 	</label>
 	<nav id="nav">
 		{
-			pages.map((page) => (
+			pages.filter((page) => !page.hidden).map((page) => (
 				<a
 					href={pageUrl(page.slug)}
 					class:list={['nav-item', { 'is-active': page.slug === current }]}

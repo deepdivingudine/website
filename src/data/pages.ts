@@ -20,6 +20,8 @@ export interface PageMeta {
 	bannerPosition: string;
 	/** Hero height preset, see .banner-* in public/css/style.css. */
 	bannerSize: 'tall' | 'medium' | 'short';
+	/** Left out of the navigation bar (e.g. the privacy page, linked from the footer). */
+	hidden?: boolean;
 }
 
 /** Every page of the site, in navigation order. */
@@ -215,6 +217,18 @@ export const pages: PageMeta[] = [
 		bannerImage: '/uploads/background-images/1634804312.webp',
 		bannerPosition: '50.00% 70.58%',
 		bannerSize: 'short',
+	},	{
+		slug: 'privacy',
+		label: 'Privacy',
+		title: 'Privacy e cookie policy - DEEP DIVING UDINE',
+		ogTitle: 'Privacy e cookie policy',
+		description: 'Informativa sul trattamento dei dati personali e sull\'uso dei cookie del sito di Deep Diving Udine A.S.D.',
+		keywords: 'privacy,cookie policy,informativa,gdpr,deep diving udine',
+		ogImages: ['/uploads/logo-intestazione.png'],
+		bannerImage: '/uploads/background-images/1634804312.webp',
+		bannerPosition: '50.00% 70.58%',
+		bannerSize: 'short',
+		hidden: true,
 	},
 ];
 
